@@ -1,11 +1,9 @@
 document.addEventListener('DOMContentLoaded', function() {
     console.log('🚀 Инициализация сайта...');
 
-    
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && typeof ScrollSmoother !== 'undefined') {
         gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
         
-       
         ScrollSmoother.create({
             smooth: 1.8,
             effects: true,
@@ -19,13 +17,11 @@ document.addEventListener('DOMContentLoaded', function() {
         console.log('✨ ScrollSmoother активирован');
     }
 
-    
     initCustomCursor();
     initCriticalAnimations();
     initMusicToggle();
     initModelViewer();
 
-   
     setTimeout(() => {
         initScrollAnimations();
         initTextAnimations();
@@ -50,7 +46,6 @@ function initCustomCursor() {
 
     console.log('🖱️ Инициализация кастомного курсора');
 
-    
     gsap.set(cursor, {
         opacity: 1,
         x: window.innerWidth / 2,
@@ -64,13 +59,11 @@ function initCustomCursor() {
     let cursorY = mouseY;
     const speed = 0.2;
 
-    
     const updateCursorPosition = (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
     };
 
-    
     const animateCursor = () => {
         const dx = mouseX - cursorX;
         const dy = mouseY - cursorY;
@@ -78,44 +71,35 @@ function initCustomCursor() {
         cursorX += dx * speed;
         cursorY += dy * speed;
         
-        
         cursor.style.left = cursorX + 'px';
         cursor.style.top = cursorY + 'px';
         
         requestAnimationFrame(animateCursor);
     };
 
-    
     document.addEventListener('mousemove', updateCursorPosition);
     
-   
     animateCursor();
 
-    
     const forceCursorVisibility = () => {
         cursor.style.opacity = '1';
         cursor.style.visibility = 'visible';
         cursor.style.display = 'block';
     };
 
-    
     forceCursorVisibility();
     
-   
     setInterval(forceCursorVisibility, 1000);
 
-    
     document.addEventListener('mouseenter', forceCursorVisibility);
     document.addEventListener('mousedown', forceCursorVisibility);
     document.addEventListener('mouseup', forceCursorVisibility);
     document.addEventListener('click', forceCursorVisibility);
 
-
     document.addEventListener('mouseleave', () => {
         cursor.style.opacity = '0';
     });
 
-    
     const interactiveElements = document.querySelectorAll(
         'button, a, .memory-card, .moment-item, .music-toggle, .moment-text, .memory-content, model-viewer'
     );
@@ -141,10 +125,8 @@ function initCustomCursor() {
     console.log('✅ Кастомный курсор инициализирован');
 }
 
-
 function initCriticalAnimations() {
     console.log('🎬 Запуск критических анимаций');
-    
     
     gsap.to('.shape', {
         y: 20,
@@ -156,7 +138,6 @@ function initCriticalAnimations() {
         stagger: 5
     });
 
-  
     const heroTl = gsap.timeline();
     
     heroTl.fromTo('.name-title', 
@@ -186,27 +167,23 @@ function initModelViewer() {
     const rotationSpeed = 0.3;
     let isEnabled = true;
 
-    
     const updateCamera = () => {
         if (modelViewer.setAttribute) {
             modelViewer.setAttribute('camera-orbit', `${rotationY}deg ${rotationX}deg 100%`);
         }
     };
 
-  
     const handleMouseMove = (e) => {
         if (!isEnabled) return;
 
         const windowWidth = window.innerWidth;
         const windowHeight = window.innerHeight;
         
-        
         const mouseX = (e.clientX / windowWidth - 0.5) * 2;
         const mouseY = (e.clientY / windowHeight - 0.5) * 2;
         
-        
-        rotationY = mouseX * 45; 
-        rotationX = 75 + mouseY * 20; 
+        rotationY = mouseX * 45;
+        rotationX = 75 + mouseY * 20;
         
         rotationX = Math.max(55, Math.min(95, rotationX));
         
@@ -226,7 +203,7 @@ function initModelViewer() {
                 rotationY += 0.2;
                 updateCamera();
             }
-        }, 16); 
+        }, 16);
     };
 
     const stopAutoRotation = () => {
@@ -333,7 +310,7 @@ function initScrollAnimations() {
     });
 
     gsap.utils.toArray('section').forEach((section, index) => {
-        if (index > 0) { 
+        if (index > 0) {
             gsap.fromTo(section,
                 {
                     opacity: 0,
